@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事業紹介 | daassy's</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">daassy's</a>
+      <nav class="nav">
+        <a href="index.html">ホーム</a>
+        <a href="about.html">会社概要</a>
+        <a href="services.html">事業紹介</a>
+        <a href="news.html">お知らせ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+      <button class="nav-toggle" onclick="toggleMenu()">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero-sub">Services</p>
+      <h1 class="page-hero-title">事業紹介</h1>
+    </div>
+  </section>
+
+  <!-- Cafe -->
+  <section class="section service-detail" id="cafe">
+    <div class="container">
+      <div class="service-row">
+        <div class="service-img cafe-img"></div>
+        <div class="service-text">
+          <p class="service-label">01</p>
+          <h2 class="service-title">Cafe</h2>
+          <p class="service-sub">珈琲と軽食</p>
+          <p>
+            木の温もりを感じながら、ゆったりとした時間をお過ごしいただけるカフェです。
+            こだわりのコーヒーと軽食をご提供しています。
+            無添加・無着色のこだわりソーセージなどの商品も販売しております。
+            テイクアウトも承っておりますので、お気軽にお立ち寄りください。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Salon -->
+  <section class="section service-detail concept" id="salon">
+    <div class="container">
+      <div class="service-row reverse">
+        <div class="service-img salon-img"></div>
+        <div class="service-text">
+          <p class="service-label">02</p>
+          <h2 class="service-title">Salon</h2>
+          <p class="service-sub">地域交流イベント</p>
+          <p>
+            「daassy's で繋がろう」をテーマに、地域の方々が気軽に参加できる交流イベントを定期的に開催しています。
+            落語などを楽しむ「daassy's 寄席」も開催中。初めての方も大歓迎です。
+            イベント情報はLINEでも告知していますので、ぜひご登録ください。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marché -->
+  <section class="section service-detail" id="marche">
+    <div class="container">
+      <div class="service-row">
+        <div class="service-img marche-img"></div>
+        <div class="service-text">
+          <p class="service-label">03</p>
+          <h2 class="service-title">Marché</h2>
+          <p class="service-sub">セレクトショップ</p>
+          <p>
+            心ときめくアイテムを集めたセレクトショップです。
+            日々の暮らしに彩りを加える、こだわりの品々をご紹介しています。
+            実際に手に取ってお気に入りを見つけてください。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-logo">daassy's</p>
+      <p class="footer-address">〒272-0137 千葉県市川市福栄3-22-8</p>
+      <div class="footer-sns">
+        <a href="https://www.instagram.com/daassy_coffee/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/daassyssalon" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">会社概要</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 daassy's llc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector('.nav').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>daassy's | つなぐ、つながる、新自分</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">daassy's</a>
+      <nav class="nav">
+        <a href="index.html">ホーム</a>
+        <a href="about.html">会社概要</a>
+        <a href="services.html">事業紹介</a>
+        <a href="news.html">お知らせ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+      <button class="nav-toggle" onclick="toggleMenu()">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-sub">daassy's llc</p>
+      <h1 class="hero-title">つなぐ、つながる、<br>新自分。</h1>
+      <p class="hero-desc">千葉県市川市から、地域に新しいつながりの場をつくっています。</p>
+      <a href="services.html" class="btn">事業を見る</a>
+    </div>
+  </section>
+
+  <!-- コンセプトセクション -->
+  <section class="section concept">
+    <div class="container">
+      <h2 class="section-title">私たちについて</h2>
+      <p class="section-text">
+        daassy's は、千葉県市川市を拠点に<br>
+        「人と人がつながる場所」をつくることをテーマに活動しています。<br><br>
+        カフェ、地域イベント、セレクトショップを通じて、<br>
+        あなたの日常に小さな発見と新しい出会いをお届けします。
+      </p>
+    </div>
+  </section>
+
+  <!-- 事業紹介セクション -->
+  <section class="section services-home">
+    <div class="container">
+      <h2 class="section-title">事業紹介</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-img cafe-img"></div>
+          <h3>Cafe</h3>
+          <p>木の温もりを感じながら、コーヒーと軽食をどうぞ。テイクアウトも承っています。</p>
+          <a href="services.html#cafe" class="card-link">詳しく見る →</a>
+        </div>
+        <div class="card">
+          <div class="card-img salon-img"></div>
+          <h3>Salon</h3>
+          <p>地域の方々が集まり、語り合う交流イベントを定期開催しています。</p>
+          <a href="services.html#salon" class="card-link">詳しく見る →</a>
+        </div>
+        <div class="card">
+          <div class="card-img marche-img"></div>
+          <h3>Marché</h3>
+          <p>こだわりのセレクト商品をご紹介する小さなショップです。</p>
+          <a href="services.html#marche" class="card-link">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お知らせセクション -->
+  <section class="section news-home">
+    <div class="container">
+      <h2 class="section-title">お知らせ</h2>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">2026.05.01</span>
+          <a href="news.html">ウェブサイトをリニューアルしました</a>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.04.15</span>
+          <a href="news.html">春のサロンイベントを開催しました</a>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.03.20</span>
+          <a href="news.html">新しいコーヒーメニューが登場しました</a>
+        </li>
+      </ul>
+      <a href="news.html" class="btn-text">すべて見る →</a>
+    </div>
+  </section>
+
+  <!-- Instagram -->
+  <section class="section instagram-section">
+    <div class="container">
+      <h2 class="section-title">Instagram</h2>
+      <behold-widget feed-id="B6quxtL45g0TEbPJj4fX"></behold-widget>
+      <script>
+        (() => {
+          const d=document,s=d.createElement("script");s.type="module";
+          s.src="https://w.behold.so/widget.js";d.head.append(s);
+        })();
+      </script>
+      <div style="text-align:center; margin-top: 32px;">
+        <a href="https://www.instagram.com/daassy_coffee/" target="_blank" rel="noopener" class="btn-text">Instagramをフォローする →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-logo">daassy's</p>
+      <p class="footer-address">〒272-0137 千葉県市川市福栄3-22-8</p>
+      <div class="footer-sns">
+        <a href="https://www.instagram.com/daassy_coffee/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/daassyssalon" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">会社概要</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 daassy's llc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector('.nav').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

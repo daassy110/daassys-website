@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会社概要 | daassy's</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">daassy's</a>
+      <nav class="nav">
+        <a href="index.html">ホーム</a>
+        <a href="about.html">会社概要</a>
+        <a href="services.html">事業紹介</a>
+        <a href="news.html">お知らせ</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+      <button class="nav-toggle" onclick="toggleMenu()">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero-sub">About</p>
+      <h1 class="page-hero-title">会社概要</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <table class="about-table">
+        <tbody>
+          <tr>
+            <th>会社名</th>
+            <td>daassy's llc</td>
+          </tr>
+          <tr>
+            <th>所在地</th>
+            <td>〒272-0137 千葉県市川市福栄3-22-8</td>
+          </tr>
+          <tr>
+            <th>設立</th>
+            <td>2017年6月20日</td>
+          </tr>
+          <tr>
+            <th>メールアドレス</th>
+            <td><a href="mailto:info@daassys.com" style="color: var(--color-accent);">info@daassys.com</a></td>
+          </tr>
+          <tr>
+            <th>事業内容</th>
+            <td>カフェ運営 / 地域交流イベント企画・運営 / セレクトショップ運営</td>
+          </tr>
+          <tr>
+            <th>コンセプト</th>
+            <td>つなぐ、つながる、新自分</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section concept" style="padding-top: 0;">
+    <div class="container">
+      <h2 class="section-title">ミッション</h2>
+      <p class="section-text">
+        daassy's は、人と人が自然につながれる場所をつくることを大切にしています。<br><br>
+        地域の中に、ふらりと立ち寄れるカフェがあり、<br>
+        顔を知った人たちが集まるイベントがあり、<br>
+        心をときめかせるものに出会えるショップがある。<br><br>
+        そんな小さな積み重ねの中で、<br>
+        あなたの「新しい自分」が芽生えていくことを願っています。
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-logo">daassy's</p>
+      <p class="footer-address">〒272-0137 千葉県市川市福栄3-22-8</p>
+      <div class="footer-sns">
+        <a href="https://www.instagram.com/daassy_coffee/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/daassyssalon" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">会社概要</a>
+        <a href="contact.html">お問い合わせ</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 daassy's llc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector('.nav').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
