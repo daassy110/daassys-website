@@ -632,3 +632,87 @@ body {
   margin-top: 40px;
 }
 
+/* メニュー */
+.menu-section {
+  background-color: var(--color-card);
+}
+
+.menu-hours {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.menu-hours-time {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-text);
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+
+.menu-hours-closed {
+  font-size: 0.82rem;
+  color: var(--color-sub);
+  letter-spacing: 0.05em;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 56px;
+}
+
+.menu-category-title {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--color-sub);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-items {
+  list-style: none;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--color-border);
+  gap: 16px;
+}
+
+.menu-item-name {
+  font-size: 0.88rem;
+  color: var(--color-text);
+  flex: 1;
+  line-height: 1.6;
+}
+
+.menu-item-price {
+  font-size: 0.8rem;
+  color: var(--color-sub);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.menu-loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-sub);
+  font-size: 0.85rem;
+  padding: 40px 0;
+}
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+

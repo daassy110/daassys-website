@@ -89,6 +89,17 @@
     </div>
   </section>
 
+  <!-- Menu -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <h2 class="section-title">Menu</h2>
+      <div id="menu-hours" class="menu-hours"></div>
+      <div id="menu-grid" class="menu-grid">
+        <p class="menu-loading">読み込み中…</p>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container">
       <p class="footer-logo">daassy's</p>
@@ -115,6 +126,174 @@
     function toggleMenu() {
       document.querySelector('.nav').classList.toggle('open');
     }
+  </script>
+
+  <script>
+  (function () {
+    var MENU_URL  = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT43uJ9s1P1XcvcbMOza7b0ITps21CDRMptPDJN_7zsBapjZfZWbLl6cssKr6Slk59dp3gTO5nVYqcl/pub?gid=0&single=true&output=csv';
+
+    var HOURS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT43uJ9s1P1XcvcbMOza7b0ITps21CDRMptPDJN_7zsBapjZfZWbLl6cssKr6Slk59dp3gTO5nVYqcl/pub?gid=1&single=true&output=csv';
+
+    var FALLBACK_HOURS = { time: '10:00〜17:00', closed: '水曜定休' };
+
+    /* スプレッドシートが読めないときに出す控えメニュー */
+    var FALLBACK_ITEMS = [
+      { sort: 1, category: 'フード',   name: 'モーニングセット',   priceStr: '650' },
+      { sort: 2, category: 'フード',   name: 'サンドイッチ',       priceStr: '480' },
+      { sort: 1, category: 'ドリンク', name: 'コーヒー',           priceStr: '450' },
+      { sort: 2, category: 'ドリンク', name: 'カフェラテ',         priceStr: '500' },
+      { sort: 3, category: 'ドリンク', name: 'アイスコーヒー',     priceStr: '450' },
+      { sort: 1, category: 'マルシェ', name: 'こだわりソーセージ', priceStr: '680' }
+    ];
+
+    var CATEGORY_ORDER = ['フード', 'ドリンク', 'マルシェ'];
+
+    /* --- CSV パーサー --- */
+    function parseCSV(text) {
+      var rows = [];
+      var lines = text.replace(/\r\n|\r/g, '\n').split('\n');
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li];
+        if (!line.trim()) continue;
+        var fields = [], pos = 0;
+        while (pos <= line.length) {
+          if (line[pos] === '"') {
+            var field = '', i = pos + 1;
+            while (i < line.length) {
+              if (line[i] === '"' && line[i + 1] === '"') { field += '"'; i += 2; }
+              else if (line[i] === '"') { i++; break; }
+              else field += line[i++];
+            }
+            fields.push(field.trim());
+            pos = i + 1;
+          } else {
+            var end = line.indexOf(',', pos);
+            if (end === -1) { fields.push(line.slice(pos).trim()); break; }
+            fields.push(line.slice(pos, end).trim());
+            pos = end + 1;
+          }
+        }
+        rows.push(fields);
+      }
+      return rows.slice(1); /* ヘッダー行を除く */
+    }
+
+    function esc(str) {
+      return str.replace(/[&<>"']/g, function (m) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+      });
+    }
+
+    function formatPrice(str) {
+      if (!str) return '';
+      var num = parseInt(str.replace(/,/g, ''), 10);
+      if (isNaN(num)) return esc(str);
+      return str.indexOf('〜') !== -1 ? num + '円〜' : num + '円（税込）';
+    }
+
+    /* --- メニュー描画 --- */
+    function groupAndSort(items) {
+      var groups = {};
+      for (var i = 0; i < items.length; i++) {
+        var cat = items[i].category;
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(items[i]);
+      }
+      for (var c in groups) {
+        groups[c].sort(function (a, b) { return a.sort - b.sort; });
+      }
+      return groups;
+    }
+
+    function buildMenuHTML(groups) {
+      return CATEGORY_ORDER
+        .filter(function (cat) { return groups[cat] && groups[cat].length > 0; })
+        .map(function (cat) {
+          var rows = groups[cat].map(function (item) {
+            return '<li class="menu-item">'
+              + '<span class="menu-item-name">' + esc(item.name) + '</span>'
+              + '<span class="menu-item-price">' + formatPrice(item.priceStr) + '</span>'
+              + '</li>';
+          }).join('');
+          return '<div class="menu-category">'
+            + '<h3 class="menu-category-title">' + esc(cat) + '</h3>'
+            + '<ul class="menu-items">' + rows + '</ul>'
+            + '</div>';
+        }).join('');
+    }
+
+    function renderMenu(items) {
+      var grid = document.getElementById('menu-grid');
+      if (!grid) return;
+      grid.innerHTML = buildMenuHTML(groupAndSort(items));
+    }
+
+    /* --- 営業時間描画 --- */
+    function renderHours(time, closed) {
+      var el = document.getElementById('menu-hours');
+      if (!el) return;
+      el.innerHTML = '<p class="menu-hours-time">' + esc(time) + '</p>'
+        + '<p class="menu-hours-closed">' + esc(closed) + '</p>';
+    }
+
+    /* --- 取得処理 --- */
+    function loadMenu() {
+      fetch(MENU_URL)
+        .then(function (res) {
+          if (!res.ok) throw new Error('fetch failed');
+          return res.text();
+        })
+        .then(function (text) {
+          var rows = parseCSV(text);
+          var items = rows
+            .filter(function (r) { return r[4] === 'TRUE'; })
+            .map(function (r) {
+              return {
+                sort:     parseInt(r[0], 10) || 0,
+                category: r[1],
+                name:     r[2],
+                priceStr: r[3].trim()
+              };
+            });
+          if (items.length === 0) throw new Error('no items');
+          renderMenu(items);
+        })
+        .catch(function () {
+          renderMenu(FALLBACK_ITEMS);
+        });
+    }
+
+    function loadHours() {
+      if (!HOURS_URL) {
+        renderHours(FALLBACK_HOURS.time, FALLBACK_HOURS.closed);
+        return;
+      }
+      fetch(HOURS_URL)
+        .then(function (res) {
+          if (!res.ok) throw new Error();
+          return res.text();
+        })
+        .then(function (text) {
+          var rows = parseCSV(text);
+          /* 列: 曜日 / 営業or定休 / 開店 / 閉店 */
+          var openRow = null, closedDays = [];
+          for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            if (r[1] === '営業' && !openRow && r[2] && r[3]) openRow = r;
+            if (r[1] === '定休') closedDays.push(r[0] + '曜');
+          }
+          var time   = openRow ? openRow[2] + '〜' + openRow[3] : FALLBACK_HOURS.time;
+          var closed = closedDays.length ? closedDays.join('・') + '定休' : FALLBACK_HOURS.closed;
+          renderHours(time, closed);
+        })
+        .catch(function () {
+          renderHours(FALLBACK_HOURS.time, FALLBACK_HOURS.closed);
+        });
+    }
+
+    loadMenu();
+    loadHours();
+  })();
   </script>
 
 </body>
