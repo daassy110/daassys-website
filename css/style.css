@@ -716,16 +716,3 @@ body {
   }
 }
 
-/* Instagram LightWidget */
-.instagram-widget-wrap {
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.instagram-widget-wrap .lightwidget-widget {
-  display: block;
-  width: 100% !important;
-}
-
